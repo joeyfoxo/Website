@@ -25,6 +25,9 @@ jobs:
     env:
       IMAGE: ghcr.io/joeyfoxo/website-${{ matrix.part }}
       PART: ${{ matrix.part }}
+      # No build summary or downloadable build record on the run page
+      DOCKER_BUILD_SUMMARY: false
+      DOCKER_BUILD_RECORD_UPLOAD: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
