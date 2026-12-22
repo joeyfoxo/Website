@@ -17,6 +17,8 @@ services:
 
   # The Backend: The Spring Boot API that connects to the 'db' service
   backend:
+    # The VPS runs the image GitHub built; locally, `docker compose up --build` builds it
+    image: ghcr.io/joeyfoxo/website-backend:${BACKEND_TAG:-local}
     build: ./backend
     container_name: portfolio-api
     restart: always
@@ -32,6 +34,8 @@ services:
 
   # The Frontend: Serves your React app via Nginx
   nginx:
+    # The VPS runs the image GitHub built; locally, `docker compose up --build` builds it
+    image: ghcr.io/joeyfoxo/website-frontend:${FRONTEND_TAG:-local}
     build: ./frontend
     container_name: portfolio-nginx
     restart: always
