@@ -7,7 +7,7 @@ services:
     container_name: portfolio-db
     restart: always
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     environment:
       POSTGRES_DB: portfolio_db
       POSTGRES_USER: ${DB_USER}
@@ -36,7 +36,7 @@ services:
     container_name: portfolio-nginx
     restart: always
     ports:
-      - "80:80"
+      - "127.0.0.1:80:80"
     volumes:
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
       # MATCHED PATH: Optional read-only bridge matching your exact path
